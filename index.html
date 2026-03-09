@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Drugstore List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main List View -->
+        <main id="view-main" class="view active">
+            <header class="app-header">
+                <h1>商品一覧</h1>
+                <p>ストックが必要なものを管理</p>
+            </header>
+            
+            <section class="add-item-section">
+                <form id="add-item-form">
+                    <input type="text" id="new-item-name" placeholder="新しい商品を追加..." required autocomplete="off">
+                    <select id="new-item-category">
+                        <option value="日用品">日用品</option>
+                        <option value="健康">健康</option>
+                        <option value="食品">食品</option>
+                        <option value="その他">その他</option>
+                    </select>
+                    <button type="submit" class="btn-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <div id="item-list-container">
+                    <!-- Items rendered here -->
+                </div>
+            </section>
+
+            <div class="bottom-action-bar">
+                <button id="btn-start-shopping" class="btn-primary">
+                    <span>買い物モードを開始</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </main>
+
+        <!-- Shopping Mode View -->
+        <main id="view-shopping" class="view">
+            <header class="shopping-header">
+                <button id="btn-exit-shopping" class="btn-text">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    終了
+                </button>
+                <h2>買い物モード</h2>
+            </header>
+
+            <section class="shopping-section">
+                <h3 class="section-title emphasize" id="today-count">今日買うもの (0)</h3>
+                <div id="shopping-buy-today-list" class="focus-list">
+                    <!-- Buy today items rendered here -->
+                </div>
+
+                <div class="divider"></div>
+
+                <h3 class="section-title muted">その他（今は不要）</h3>
+                <div id="shopping-other-list" class="muted-list">
+                    <!-- Other items rendered here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Purchase Modal -->
+        <div id="purchase-modal" class="modal-overlay">
+            <div class="modal">
+                <button id="btn-close-modal" class="close-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-header">
+                    <span class="category-badge" id="modal-item-category">日用品</span>
+                    <h3 id="modal-item-name">歯磨き粉</h3>
+                </div>
+                
+                <form id="purchase-form">
+                    <div class="input-group">
+                        <label for="purchase-price">今回の購入金額</label>
+                        <div class="price-input-wrapper">
+                            <span class="currency">¥</span>
+                            <input type="number" id="purchase-price" placeholder="0" required inputmode="numeric">
+                        </div>
+                        <p class="last-price-hint" id="modal-last-price">※前回購入: 298円</p>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary block">購入済みにする</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
